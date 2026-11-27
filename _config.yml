@@ -13,15 +13,8 @@ kramdown:
   input: GFM
   hard_wrap: false
 
-plugins:
-  - jekyll-feed
-
-feed:
-  path: rss.xml
-
 exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
   - vendor
-
