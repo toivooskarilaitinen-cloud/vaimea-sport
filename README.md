@@ -1,0 +1,60 @@
+# VAIMEA SPORT
+
+Pelkästään urheilusta. Pelkistetty Jekyll-julkaisu, joka toimii GitHub Pagesissa.
+
+## Ensimmäinen käyttöönotto
+
+1. Luo GitHubiin julkinen repository nimellä `vaimea-sport`.
+2. Lisää tämän paketin tiedostot repositoryn juureen ja commitoi ne `main`-haaraan.
+3. Avaa **Settings → Pages** ja valitse lähteeksi **GitHub Actions**.
+4. Ensimmäinen julkaisu käynnistyy automaattisesti. Sivun osoite on muotoa `https://KÄYTTÄJÄ.github.io/vaimea-sport/`.
+
+## Uuden tekstin julkaiseminen
+
+1. Avaa GitHubissa kansio `_posts`.
+2. Valitse **Add file → Create new file**.
+3. Nimeä tiedosto muodossa `VVVV-KK-PP-otsikko.md`.
+4. Lisää tiedoston alkuun:
+
+```yaml
+---
+layout: post
+title: "Tekstin otsikko"
+description: "Lyhyt ingressi etusivulle."
+date: 2026-11-27 20:00:00 +0200
+categories:
+  - essee
+reading_time: "12 min"
+---
+```
+
+5. Kirjoita teksti front matter -lohkon alle Markdownina.
+6. Paina **Commit changes**. GitHub julkaisee uuden version automaattisesti.
+
+Kulttuuri-osioon kuuluva teksti saa kategorian:
+
+```yaml
+categories:
+  - kulttuuri
+```
+
+## Rakenne
+
+- `index.html` – Uusimmat
+- `arkisto.html` – kaikki tekstit vuosittain
+- `kulttuuri.html` – kulttuuri-kategorian tekstit
+- `_posts/` – julkaistut tekstit
+- `_drafts/esimerkkiessee.md` – kopioitava kirjoituspohja
+- `_layouts/` – sivu- ja artikkelipohjat
+- `assets/style.css` – koko visuaalinen ilme
+- `rss.xml` – syntyy automaattisesti
+
+## Paikallinen kehitys
+
+```bash
+bundle install
+bundle exec jekyll serve
+```
+
+Sivusto avautuu osoitteeseen `http://localhost:4000/vaimea-sport/`.
+

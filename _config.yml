@@ -1,0 +1,27 @@
+title: VAIMEA SPORT
+description: Tarinallisia esseitä urheilusta, ihmisistä ja ilmiöistä.
+lang: fi
+timezone: Europe/Helsinki
+
+url: "https://toivooskarilaitinen-cloud.github.io"
+baseurl: "/vaimea-sport"
+
+permalink: /:year/:month/:day/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-feed
+
+feed:
+  path: rss.xml
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+

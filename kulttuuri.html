@@ -1,0 +1,20 @@
+---
+layout: default
+title: Kulttuuri
+nav: kulttuuri
+permalink: /kulttuuri/
+description: Kirjat, elokuvat, dokumentit ja muu urheilukulttuuri.
+---
+<header class="page-heading page-heading--compact">
+  <p class="eyebrow">Kirjat · elokuvat · dokumentit</p>
+  <h1>Kulttuuri</h1>
+  <p class="page-heading__intro">Urheilu ei lopu kentän rajalle.</p>
+</header>
+
+{% assign culture_posts = site.categories.kulttuuri %}
+{% if culture_posts and culture_posts.size > 0 %}
+  {% include post-list.html posts=culture_posts %}
+{% else %}
+  <p class="empty-state">Ensimmäinen kulttuuriteksti julkaistaan pian.</p>
+{% endif %}
+

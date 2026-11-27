@@ -1,0 +1,43 @@
+---
+layout: default
+---
+<article class="article">
+  <header class="article__header">
+    {% if page.categories contains 'kulttuuri' %}
+      <a class="eyebrow" href="{{ '/kulttuuri/' | relative_url }}">Kulttuuri</a>
+    {% else %}
+      <span class="eyebrow">Essee</span>
+    {% endif %}
+
+    <h1>{{ page.title }}</h1>
+
+    {% if page.description %}
+      <p class="article__lead">{{ page.description }}</p>
+    {% endif %}
+
+    <p class="article__meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d.%m.%Y" }}</time>
+      {% if page.reading_time %}<span aria-hidden="true">·</span><span>{{ page.reading_time }}</span>{% endif %}
+    </p>
+  </header>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>
+
+<nav class="post-navigation" aria-label="Tekstien selaus">
+  {% if page.previous %}
+    <a href="{{ page.previous.url | relative_url }}">
+      <span class="post-navigation__label">Edellinen</span>
+      <span>{{ page.previous.title }}</span>
+    </a>
+  {% endif %}
+  {% if page.next %}
+    <a class="post-navigation__next" href="{{ page.next.url | relative_url }}">
+      <span class="post-navigation__label">Seuraava</span>
+      <span>{{ page.next.title }}</span>
+    </a>
+  {% endif %}
+</nav>
+
