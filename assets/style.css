@@ -515,3 +515,9 @@ a.eyebrow {
   font-family: var(--sans);
   font-style: italic;
 }
+
+
+:root {
+  --sans: "Geist", Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: "Geist", Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
