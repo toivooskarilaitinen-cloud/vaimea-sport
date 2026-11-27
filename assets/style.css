@@ -426,6 +426,7 @@ a.eyebrow {
 .site-footer__inner {
   display: flex;
   justify-content: space-between;
+  align-items: flex-end;
   gap: 2rem;
   padding-block: 2rem 3rem;
   color: var(--muted);
@@ -437,6 +438,15 @@ a.eyebrow {
 
 .site-footer p {
   margin: 0;
+}
+
+.site-footer__privacy {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.site-footer__privacy:hover {
+  color: var(--text);
 }
 
 @media (max-width: 48rem) {
