@@ -509,3 +509,9 @@ a.eyebrow {
   }
 }
 
+
+
+.site-nav {
+  font-family: var(--sans);
+  font-style: italic;
+}
