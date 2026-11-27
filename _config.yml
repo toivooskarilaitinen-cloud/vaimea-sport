@@ -4,9 +4,9 @@ lang: fi
 timezone: Europe/Helsinki
 
 analytics:
-  enabled: false
+  enabled: true
   script_url: "https://cloud.umami.is/script.js"
-  website_id: ""
+  website_id: "cf2295c2-15f1-481e-87f2-6bce4fb96488"
 
 url: "https://toivooskarilaitinen-cloud.github.io"
 baseurl: "/vaimea-sport"
