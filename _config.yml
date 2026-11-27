@@ -3,6 +3,11 @@ description: Tarinallisia esseitä urheilusta, ihmisistä ja ilmiöistä.
 lang: fi
 timezone: Europe/Helsinki
 
+analytics:
+  enabled: false
+  script_url: "https://cloud.umami.is/script.js"
+  website_id: ""
+
 url: "https://toivooskarilaitinen-cloud.github.io"
 baseurl: "/vaimea-sport"
 
