@@ -20,14 +20,14 @@
     <header class="site-header">
       <div class="site-header__inner">
         <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="VAIMEA Sport – etusivu">
-          <span>VAIMEA</span><span class="wordmark__sport">SPORT</span>
+          <span><em>VAIMEA</em></span><span class="wordmark__sport"><em>SPORT</em></span>
         </a>
 
         <nav class="site-nav" aria-label="Päänavigaatio">
-          <a{% if page.nav == 'uusimmat' %} class="is-current" aria-current="page"{% endif %} href="{{ '/' | relative_url }}">Uusimmat</a>
-          <a{% if page.nav == 'arkisto' %} class="is-current" aria-current="page"{% endif %} href="{{ '/arkisto/' | relative_url }}">Arkisto</a>
-          <a{% if page.nav == 'kulttuuri' %} class="is-current" aria-current="page"{% endif %} href="{{ '/kulttuuri/' | relative_url }}">Kulttuuri</a>
-          <a href="{{ '/rss.xml' | relative_url }}">RSS</a>
+          <a{% if page.nav == 'uusimmat' %} class="is-current" aria-current="page"{% endif %} href="{{ '/' | relative_url }}">[Uusimmat]</a>
+          <a{% if page.nav == 'arkisto' %} class="is-current" aria-current="page"{% endif %} href="{{ '/arkisto/' | relative_url }}">[Arkisto]</a>
+          <a{% if page.nav == 'kulttuuri' %} class="is-current" aria-current="page"{% endif %} href="{{ '/kulttuuri/' | relative_url }}">[Kulttuuri]</a>
+          <a href="{{ '/rss.xml' | relative_url }}">[RSS]</a>
         </nav>
       </div>
     </header>
@@ -39,4 +39,3 @@
     {% include footer.html %}
   </body>
 </html>
-
