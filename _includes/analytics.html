@@ -1,0 +1,12 @@
+{% if site.analytics.enabled and site.analytics.website_id != "" %}
+  <script
+    defer
+    src="{{ site.analytics.script_url }}"
+    data-website-id="{{ site.analytics.website_id }}"
+    data-domains="toivooskarilaitinen-cloud.github.io"
+    data-do-not-track="true"
+    data-exclude-search="true"
+    data-exclude-hash="true"
+    data-performance="true"></script>
+  <script defer src="{{ '/assets/analytics.js' | relative_url }}?v=1"></script>
+{% endif %}
