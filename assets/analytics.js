@@ -71,6 +71,7 @@
       if (deepest >= milestone && !reachedDepths.has(milestone)) {
         reachedDepths.add(milestone);
         send("reading-depth", { percent: milestone, title });
+        if (milestone === 100) send("article-complete", { title });
       }
     });
     maybeSendEngaged();
@@ -97,6 +98,7 @@
       if (activeSeconds >= milestone && !reachedTimes.has(milestone)) {
         reachedTimes.add(milestone);
         send("active-reading-time", { seconds: milestone, title });
+        if (milestone === 300) send("deep-read", { title });
       }
     });
     maybeSendEngaged();
