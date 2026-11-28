@@ -3,15 +3,11 @@ layout: default
 nav: uusimmat
 description: VAIMEA Sport julkaisee tarinallisia esseitä urheilusta, ihmisistä, historiasta ja ilmiöistä.
 ---
-<section class="page-heading">
-  <p class="eyebrow"><em>VAIMEA SPORT</em></p>
-  <h1>TAPA NÄHDÄ URHEILU.</h1>
-</section>
-
 <section aria-labelledby="uusimmat-otsikko">
   <div class="section-heading">
     <h2 id="uusimmat-otsikko">Uusimmat</h2>
   </div>
+
 
   {% if site.posts.size > 0 %}
     {% include post-list.html posts=site.posts %}
@@ -19,3 +15,4 @@ description: VAIMEA Sport julkaisee tarinallisia esseitä urheilusta, ihmisistä
     <p class="empty-state">Ensimmäinen teksti julkaistaan pian.</p>
   {% endif %}
 </section>
+
