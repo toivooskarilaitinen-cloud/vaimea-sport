@@ -2,11 +2,12 @@
 layout: default
 ---
 <article class="article">
+  {% assign primary_category = page.categories | first | default: 'essee' %}
   <header class="article__header">
-    {% if page.categories contains 'kulttuuri' %}
-      <a class="eyebrow" href="{{ '/kulttuuri/' | relative_url }}">Kulttuuri</a>
+    {% if primary_category == 'kulttuuri' %}
+      <a class="eyebrow" href="{{ '/kulttuuri/' | relative_url }}">{% include category-label.html category=primary_category %}</a>
     {% else %}
-      <span class="eyebrow">Essee</span>
+      <a class="eyebrow" href="{{ '/kategoriat/' | relative_url }}#{{ primary_category | slugify }}">{% include category-label.html category=primary_category %}</a>
     {% endif %}
 
     <h1>{{ page.title }}</h1>
@@ -24,7 +25,67 @@ layout: default
   <div class="prose">
     {{ content }}
   </div>
+
+  {% if page.tags and page.tags.size > 0 %}
+    <footer class="article__taxonomy" aria-label="Tekstin aiheet">
+      <p class="article__taxonomy-label">Aiheet</p>
+      <ul class="article__tags">
+        {% for tag in page.tags %}
+          {% assign tag_posts = site.tags[tag] %}
+          <li>
+            {% if tag_posts and tag_posts.size > 1 %}
+              <a href="{{ '/aiheet/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>
+            {% else %}
+              <span>{{ tag }}</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </footer>
+  {% endif %}
 </article>
+
+{% assign related_count = 0 %}
+{% capture related_seen %}|{{ page.url }}|{% endcapture %}
+{% capture related_items %}
+  {% if page.related %}
+    {% for related_slug in page.related %}
+      {% assign related_post = site.posts | where: "slug", related_slug | first %}
+      {% if related_post and related_count < 3 %}
+        {% capture related_token %}|{{ related_post.url }}|{% endcapture %}
+        {% unless related_seen contains related_token %}
+          {% include related-item.html post=related_post %}
+          {% assign related_seen = related_seen | append: related_token %}
+          {% assign related_count = related_count | plus: 1 %}
+        {% endunless %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+
+  {% if related_count < 3 and page.tags %}
+    {% for tag in page.tags %}
+      {% for candidate in site.tags[tag] %}
+        {% if related_count < 3 %}
+          {% capture candidate_token %}|{{ candidate.url }}|{% endcapture %}
+          {% unless related_seen contains candidate_token %}
+            {% include related-item.html post=candidate %}
+            {% assign related_seen = related_seen | append: candidate_token %}
+            {% assign related_count = related_count | plus: 1 %}
+          {% endunless %}
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  {% endif %}
+{% endcapture %}
+
+{% if related_count > 0 %}
+  <section class="related-reading" aria-labelledby="lue-seuraavaksi">
+    <h2 id="lue-seuraavaksi">Lue seuraavaksi</h2>
+    <ol class="related-reading__list">
+      {{ related_items }}
+    </ol>
+  </section>
+{% endif %}
 
 <nav class="post-navigation" aria-label="Tekstien selaus">
   {% if page.previous %}
@@ -40,4 +101,3 @@ layout: default
     </a>
   {% endif %}
 </nav>
-
