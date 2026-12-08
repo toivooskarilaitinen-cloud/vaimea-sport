@@ -1,0 +1,12 @@
+{% assign related_category = include.post.categories | first | default: 'essee' %}
+<li class="related-reading__item">
+  <a href="{{ include.post.url | relative_url }}">
+    <span class="related-reading__meta">
+      {% include category-label.html category=related_category %}
+      <span aria-hidden="true">·</span>
+      <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%d.%m.%Y" }}</time>
+    </span>
+    <span class="related-reading__title">{{ include.post.title }}</span>
+    {% if include.post.description %}<span class="related-reading__description">{{ include.post.description }}</span>{% endif %}
+  </a>
+</li>
