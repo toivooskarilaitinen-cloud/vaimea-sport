@@ -1,10 +1,11 @@
 <ol class="post-list">
   {% for post in include.posts %}
+    {% assign primary_category = post.categories | first | default: 'essee' %}
     <li class="post-list__item">
       <a class="post-list__link" href="{{ post.url | relative_url }}">
         <div class="post-list__meta">
           <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m.%Y" }}</time>
-          {% if post.categories contains 'kulttuuri' %}<span>Kulttuuri</span>{% else %}<span>Essee</span>{% endif %}
+          <span>{% include category-label.html category=primary_category %}</span>
         </div>
         <h2>{{ post.title }}</h2>
         {% if post.description %}<p>{{ post.description }}</p>{% endif %}
@@ -12,4 +13,3 @@
     </li>
   {% endfor %}
 </ol>
-
