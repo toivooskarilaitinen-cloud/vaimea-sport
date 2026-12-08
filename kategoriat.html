@@ -1,0 +1,26 @@
+---
+layout: default
+title: Kategoriat
+permalink: /kategoriat/
+description: VAIMEA Sportin tekstit tekstilajeittain.
+---
+<header class="page-heading page-heading--compact">
+  <p class="eyebrow">Tekstilajit</p>
+  <h1>Kategoriat</h1>
+</header>
+
+{% assign category_keys = "essee,henkilo,historia,reportaasi,analyysi,kulttuuri" | split: "," %}
+<div class="taxonomy-index">
+  {% for category_key in category_keys %}
+    {% assign category_posts = site.categories[category_key] %}
+    {% if category_posts and category_posts.size > 0 %}
+      <section id="{{ category_key | slugify }}" class="taxonomy-group" aria-labelledby="{{ category_key | slugify }}-otsikko">
+        <header class="taxonomy-group__header">
+          <h2 id="{{ category_key | slugify }}-otsikko">{% include category-label.html category=category_key %}</h2>
+          <span>{{ category_posts.size }} {% if category_posts.size == 1 %}teksti{% else %}tekstiä{% endif %}</span>
+        </header>
+        {% include post-list.html posts=category_posts %}
+      </section>
+    {% endif %}
+  {% endfor %}
+</div>

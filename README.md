@@ -24,6 +24,10 @@ description: "Lyhyt ingressi etusivulle."
 date: 2026-11-27 20:00:00 +0200
 categories:
   - essee
+tags:
+  - jääkiekko
+  - kannattaminen
+related: []
 reading_time: "12 min"
 ---
 ```
@@ -38,16 +42,34 @@ categories:
   - kulttuuri
 ```
 
+Valitse jokaiselle tekstille yksi pääkategoria: `essee`, `henkilo`, `historia`,
+`reportaasi`, `analyysi` tai `kulttuuri`. Lisää 1–4 täsmällistä aihetunnistetta.
+Aihetunniste muuttuu linkiksi, kun samasta aiheesta on julkaistu vähintään kaksi
+tekstiä.
+
+`related`-kenttään voi valita enintään kolme aiempaa tekstiä. Käytä arvona
+tiedostonimen loppuosaa ilman päivämäärää ja `.md`-päätettä:
+
+```yaml
+related:
+  - paikka-113
+```
+
+Jos kenttä jätetään tyhjäksi, sivusto täydentää **Lue seuraavaksi** -osion
+samoihin aiheisiin liittyvillä teksteillä. Leipätekstin sisäiset linkit tehdään
+Markdownilla: `[linkin teksti]({{ '/polku/' | relative_url }})`.
+
 ## Rakenne
 
 - `index.html` – Uusimmat
 - `arkisto.html` – kaikki tekstit vuosittain
 - `kulttuuri.html` – kulttuuri-kategorian tekstit
+- `kategoriat.html` – julkaisut tekstilajeittain
+- `aiheet.html` – vähintään kahdesti esiintyvät aiheet
 - `_posts/` – julkaistut tekstit
 - `_drafts/esimerkkiessee.md` – kopioitava kirjoituspohja
 - `_layouts/` – sivu- ja artikkelipohjat
 - `assets/style.css` – koko visuaalinen ilme
-- `rss.xml` – syntyy automaattisesti
 
 ## Paikallinen kehitys
 

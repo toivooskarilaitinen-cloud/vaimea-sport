@@ -1,0 +1,33 @@
+---
+layout: default
+title: Aiheet
+permalink: /aiheet/
+description: VAIMEA Sportin toistuvat aiheet ja niihin liittyvät tekstit.
+---
+<header class="page-heading page-heading--compact">
+  <p class="eyebrow">Toistuvat aiheet</p>
+  <h1>Aiheet</h1>
+</header>
+
+{% assign visible_topic_count = 0 %}
+{% assign sorted_topics = site.tags | sort %}
+<div class="taxonomy-index">
+  {% for topic in sorted_topics %}
+    {% assign topic_name = topic[0] %}
+    {% assign topic_posts = topic[1] %}
+    {% if topic_posts.size > 1 %}
+      {% assign visible_topic_count = visible_topic_count | plus: 1 %}
+      <section id="{{ topic_name | slugify }}" class="taxonomy-group" aria-labelledby="{{ topic_name | slugify }}-otsikko">
+        <header class="taxonomy-group__header">
+          <h2 id="{{ topic_name | slugify }}-otsikko">{{ topic_name }}</h2>
+          <span>{{ topic_posts.size }} tekstiä</span>
+        </header>
+        {% include post-list.html posts=topic_posts %}
+      </section>
+    {% endif %}
+  {% endfor %}
+</div>
+
+{% if visible_topic_count == 0 %}
+  <p class="empty-state">Aihe avautuu omaksi kokonaisuudekseen, kun siitä on julkaistu vähintään kaksi tekstiä.</p>
+{% endif %}
